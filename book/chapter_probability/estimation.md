@@ -457,7 +457,7 @@ $$
 
 ---
 
-Perfect. Here's a **Python demo** that visually compares **MLE (ordinary least squares)** and **MAP (ridge regression)** on a small dataset, illustrating:
+The following **Python demo** visually compares **MLE (ordinary least squares)** and **MAP (ridge regression)** on a small dataset, illustrating:
 
 * Overfitting with MLE when $n \approx d$
 * How MAP (ridge) regularizes the solution

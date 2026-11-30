@@ -1,5 +1,5 @@
 # Fundamental Equivalences for Square matrices
-Yes, you're absolutely right — these statements are all **equivalent** and form a **core set of if-and-only-if conditions** that characterize invertibility of a square matrix. Let's list them more formally and then prove that they are all equivalent:
+The following statements are all **equivalent** and form a **core set of if-and-only-if conditions** that characterize invertibility of a square matrix. Let's list them formally and then prove that they are all equivalent:
 
 ---
 :::{prf:theorem} Fundamental Equivalences

@@ -88,7 +88,7 @@ But if the $X_i$ are independent, the **product rule for expectation** also hold
 
 $$\mathbb{E}\left[\prod_{i=1}^n X_i\right] = \prod_{i=1}^n \mathbb{E}[X_i]$$
 
-Let's extend the coin toss example to illustrate the **product rule for expectation**, which holds **only if the random variables are independent**:
+Let's extend the coin toss example to illustrate the **product rule for expectation**, which is guaranteed to hold **if the random variables are independent**:
 
 
 * Let
