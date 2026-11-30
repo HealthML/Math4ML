@@ -339,7 +339,7 @@ $$
 e_{k+1} = e_k - H_k^{-1} \nabla f(x_k) = H_k^{-1}\left( H_k e_k - \left(\nabla f(x_k) - \nabla f(x^*)\right) \right).
 $$
 
-By the mean value theorem for vector-valued functions ({prf:ref}`thm-Jacobian`) applied to $\nabla f$,
+By the {prf:ref}`mean value theorem for vector-valued functions <thm-Jacobian>` applied to $\nabla f$,
 $\nabla f(x_k) - \nabla f(x^*) = \int_0^1 \nabla^2 f(x^* + t e_k)\, e_k \,\mathrm{d}t$, hence
 
 $$

@@ -1006,7 +1006,7 @@ $$
 
 where the last inequality uses $\eta \leq \frac{1}{L}$.
 
-**Step 2 (strong convexity bounds the gradient from below).** Applying the first-order condition ({prf:ref}`prop-convex-functions-graph`) to the convex function $\mathbf{x} \mapsto f(\mathbf{x}) - \frac{\mu}{2}\|\mathbf{x}\|_2^2$ yields
+**Step 2 (strong convexity bounds the gradient from below).** Applying the {prf:ref}`first-order condition for convex functions <prop-convex-functions-graph>` to the convex function $\mathbf{x} \mapsto f(\mathbf{x}) - \frac{\mu}{2}\|\mathbf{x}\|_2^2$ yields
 
 $$
 f(\mathbf{y}) \geq f(\mathbf{x}) + \nabla f(\mathbf{x})^\top(\mathbf{y}-\mathbf{x}) + \frac{\mu}{2}\|\mathbf{y}-\mathbf{x}\|_2^2
