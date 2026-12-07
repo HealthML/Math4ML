@@ -27,7 +27,7 @@ $$
 $$
 
 where $\circ$ denotes function composition.
-A proof of the single-variable chain rule is in the Appendix.
+A proof of the single-variable chain rule is in the {doc}`Appendix <../appendix/scalar-scalar_chain_rule>`.
 
 There is a natural generalization of this rule to multivariate functions.
 
@@ -43,40 +43,38 @@ $$\mathbf{J}_{f \circ g}(\mathbf{x}) = \mathbf{J}_f(g(\mathbf{x}))\mathbf{J}_g(\
 :::
 
 
-:::{prf:proof} **Proof of the Multivariate Chain Rule.**  
-
-Write $g=(g_1,\dots,g_m)$ and $f=(f_1,\dots,f_k)$.
-Then the composite $(f\circ g)_i(x)=f_i\bigl(g(x)\bigr)$.
-
-Its partial derivative w.r.t. the $j$-th input coordinate $x_j$ is, by the single-variable chain rule on each coordinate,
+**Idea of the proof.** A function is differentiable at a point if, close to that point, it is well approximated by a linear map, and the matrix of that linear map is the Jacobian. For small displacements $\mathbf{h} \in \mathbb{R}^n$ and $\mathbf{v} \in \mathbb{R}^m$,
 
 $$
-\frac{\partial (f\circ g)_i}{\partial x_j}(x)
-=\sum_{\ell=1}^m 
-\frac{\partial f_i}{\partial u_\ell}\bigl(g(x)\bigr)
+g(\mathbf{x} + \mathbf{h}) \approx g(\mathbf{x}) + \mathbf{J}_g(\mathbf{x})\,\mathbf{h}
+\qquad\text{and}\qquad
+f(g(\mathbf{x}) + \mathbf{v}) \approx f(g(\mathbf{x})) + \mathbf{J}_f(g(\mathbf{x}))\,\mathbf{v} .
+$$
+
+Moving the input by $\mathbf{h}$ moves the intermediate point $g(\mathbf{x})$ by $\mathbf{v} = g(\mathbf{x} + \mathbf{h}) - g(\mathbf{x}) \approx \mathbf{J}_g(\mathbf{x})\,\mathbf{h}$. Inserting this into the approximation of $f$ gives
+
+$$
+f(g(\mathbf{x} + \mathbf{h})) \approx f(g(\mathbf{x})) + \mathbf{J}_f(g(\mathbf{x}))\,\mathbf{J}_g(\mathbf{x})\,\mathbf{h} .
+$$
+
+The linear approximation of the composition is the composition of the linear approximations, and composing two linear maps means multiplying their matrices.
+
+To turn this into a proof, we have to show that the errors hidden in the two "$\approx$" remain negligible after they have been combined. The full proof is in the {doc}`Appendix <../appendix/multivariate_chain_rule>`.
+
+Written out for a single entry, the matrix product reads
+
+$$
+\frac{\partial (f\circ g)_i}{\partial x_j}(\mathbf{x})
+=\sum_{\ell=1}^m
+\frac{\partial f_i}{\partial u_\ell}\bigl(g(\mathbf{x})\bigr)
 \;\cdot\;
-\frac{\partial g_\ell}{\partial x_j}(x).
+\frac{\partial g_\ell}{\partial x_j}(\mathbf{x}),
 $$
-In matrix form this says
 
-$$
-\bigl[\mathbf J_{f\circ g}(x)\bigr]_{\,i j}
-=\sum_{\ell=1}^m 
-\bigl[\mathbf J_f\bigl(g(x)\bigr)\bigr]_{\,i\ell}
-\;\bigl[\mathbf J_g(x)\bigr]_{\ell j},
-$$
-which is exactly the $(i,j)$ entry of the product $\mathbf J_f(g(x))\,\mathbf J_g(x)$.  
+where $u_1, \dots, u_m$ denote the inputs of $f$.
+The input $x_j$ influences the output $(f \circ g)_i$ through each of the $m$ intermediate values $g_1(\mathbf{x}), \dots, g_m(\mathbf{x})$, and the chain rule adds up the contributions of these $m$ paths.
 
-Hence
-
-$$
-\boxed{
-\mathbf J_{f\circ g}(x)
-= \mathbf J_f\bigl(g(x)\bigr)\,\mathbf J_g(x).
-}
-$$
-◻
-:::
+Note that the theorem requires $f$ and $g$ to be differentiable, which is more than the existence of all partial derivatives. The {doc}`Appendix <../appendix/multivariate_chain_rule>` contains an example where the partial derivatives exist and the formula fails.
 
 In the special case $k = 1$ we have the following corollary since
 $\nabla f = \mathbf{J}_f^{\!\top\!}$.
@@ -115,6 +113,122 @@ $$
 $$
 ◻
 :::
+
+## Visualizing the chain rule
+
+The chain rule is a statement about what a composition does to a small neighborhood of $\mathbf{x}$. We can look at this directly for two functions from $\mathbb{R}^2$ to $\mathbb{R}^2$,
+
+$$
+g(\mathbf{x}) = \begin{pmatrix} x_1 + x_2^2 \\ \tfrac{1}{2}x_2 + \tfrac{1}{2}\sin(2x_1) \end{pmatrix},
+\qquad
+f(\mathbf{u}) = \begin{pmatrix} u_1\cos u_2 \\ u_1\sin u_2 \end{pmatrix},
+$$
+
+with the Jacobians
+
+$$
+\mathbf{J}_g(\mathbf{x}) = \begin{pmatrix} 1 & 2x_2 \\ \cos(2x_1) & \tfrac{1}{2} \end{pmatrix},
+\qquad
+\mathbf{J}_f(\mathbf{u}) = \begin{pmatrix} \cos u_2 & -u_1\sin u_2 \\ \sin u_2 & u_1\cos u_2 \end{pmatrix}.
+$$
+
+We draw a circle of radius $r$ around the point $\mathbf{x} = (1, 0.5)^{\!\top}$ and follow it through the composition: first through $g$, then through $f$.
+Next to the exact image of the circle we draw what the Jacobians predict.
+A matrix maps a circle to an ellipse, so the prediction after $g$ is the ellipse $g(\mathbf{x}) + \mathbf{J}_g(\mathbf{x})\,\mathbf{h}$, and the prediction of the chain rule after $f \circ g$ is the ellipse $f(g(\mathbf{x})) + \mathbf{J}_f(g(\mathbf{x}))\,\mathbf{J}_g(\mathbf{x})\,\mathbf{h}$, where $\mathbf{h}$ runs over all vectors of length $r$.
+
+```{code-cell} ipython3
+:tags: [hide-input]
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+
+# inner function g: R^2 -> R^2 and its Jacobian
+def g(x):
+    x1, x2 = x
+    return np.array([x1 + x2**2, 0.5 * x2 + 0.5 * np.sin(2 * x1)])
+
+def J_g(x):
+    x1, x2 = x
+    return np.array([[1.0,            2 * x2],
+                     [np.cos(2 * x1), 0.5]])
+
+# outer function f: R^2 -> R^2 and its Jacobian
+def f(u):
+    u1, u2 = u
+    return np.array([u1 * np.cos(u2), u1 * np.sin(u2)])
+
+def J_f(u):
+    u1, u2 = u
+    return np.array([[np.cos(u2), -u1 * np.sin(u2)],
+                     [np.sin(u2),  u1 * np.cos(u2)]])
+
+x0 = np.array([1.0, 0.5])
+u0 = g(x0)
+y0 = f(u0)
+B = J_g(x0)        # Jacobian of g at x
+A = J_f(u0)        # Jacobian of f at g(x)
+
+blue, orange, ink, muted = "#257de0", "#f47230", "#191919", "#666666"
+theta = np.linspace(0, 2 * np.pi, 400)
+circle = np.stack([np.cos(theta), np.sin(theta)])   # unit circle
+radii = [0.5, 0.15, 0.04]
+
+fig, axs = plt.subplots(3, 3, figsize=(9, 8.9))
+for row, radius in enumerate(radii):
+    H = radius * circle             # displacements h of length r
+    X = x0[:, None] + H             # circle around x
+    # (center, exact image of the circle, matrix of the prediction)
+    panels = [
+        (x0, X,       np.eye(2)),
+        (u0, g(X),    B),
+        (y0, f(g(X)), A @ B),
+    ]
+    for col, (center, exact, M) in enumerate(panels):
+        ax = axs[row, col]
+        ax.plot(*exact, color=blue, lw=2)
+        if col > 0:
+            ellipse = center[:, None] + M @ H
+            ax.plot(*ellipse, color=orange, lw=2, ls="--")
+        # predicted images of h = r e_1 (solid) and h = r e_2 (dotted)
+        for j, style in enumerate(["-", ":"]):
+            arrow = dict(arrowstyle="-|>", color=ink, lw=1.3, ls=style)
+            ax.annotate("", xy=center + radius * M[:, j], xytext=center,
+                        arrowprops=arrow)
+        ax.plot(*center, "o", color=ink, ms=5)
+        ax.set_aspect("equal", adjustable="datalim")
+        ax.grid(True, alpha=0.3)
+        ax.tick_params(labelsize=9, colors=muted)
+    axs[row, 0].set_ylabel(rf"radius $r = {radius}$", fontsize=12)
+
+x_, h_ = r"\mathbf{x}", r"\mathbf{h}"
+titles = [rf"input: circle ${x_} + {h_}$",
+          rf"after $g$:  $g({x_} + {h_})$",
+          rf"after $f \circ g$:  $f(g({x_} + {h_}))$"]
+for ax, title in zip(axs[0], titles):
+    ax.set_title(title, fontsize=12)
+
+handles = [
+    Line2D([], [], color=blue, lw=2, label="exact image of the circle"),
+    Line2D([], [], color=orange, lw=2, ls="--",
+           label="prediction of the Jacobians (ellipse)"),
+    Line2D([], [], color=ink, lw=1.3,
+           label=rf"${h_} = r\,\mathbf{{e}}_1$ and its predicted image"),
+    Line2D([], [], color=ink, lw=1.3, ls=":",
+           label=rf"${h_} = r\,\mathbf{{e}}_2$ and its predicted image"),
+]
+fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False,
+           fontsize=11)
+fig.tight_layout(rect=[0, 0.07, 1, 1])
+plt.show()
+```
+
+Each row shows a different radius, and the axes zoom in from row to row.
+For the large circle in the first row the two functions are visibly nonlinear, and the exact image (blue) is far from the ellipse (orange, dashed).
+As the radius shrinks, the exact image and the ellipse become indistinguishable, both after $g$ and after $f \circ g$.
+This is what differentiability means, and it is what the chain rule claims for the composition: near $\mathbf{x}$, moving the input by $\mathbf{h}$ changes the output of $f \circ g$ by approximately $\mathbf{J}_f(g(\mathbf{x}))\,\mathbf{J}_g(\mathbf{x})\,\mathbf{h}$.
+
+The arrows show the two columns of the respective matrix, scaled by $r$.
+In the right column they are the columns of the product $\mathbf{J}_f(g(\mathbf{x}))\,\mathbf{J}_g(\mathbf{x})$, obtained by applying $\mathbf{J}_f(g(\mathbf{x}))$ to the arrows of the middle column.
 
 ## Chain Rule for Basis Function Regression
 
