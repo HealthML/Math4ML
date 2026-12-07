@@ -172,6 +172,8 @@ parts:
             title: Mean Value Theorem
           - file: appendix/scalar-scalar_chain_rule
             title: Chain Rule for Scalar-Scalar Functions
+          - file: appendix/multivariate_chain_rule
+            title: Multivariate Chain Rule
           - file: appendix/squeeze_theorem
             title: Squeeze Theorem
           - file: appendix/first_fundamental_theorem_calculus
