@@ -73,6 +73,7 @@ $$
 
 where $u_1, \dots, u_m$ denote the inputs of $f$.
 The input $x_j$ influences the output $(f \circ g)_i$ through each of the $m$ intermediate values $g_1(\mathbf{x}), \dots, g_m(\mathbf{x})$, and the chain rule adds up the contributions of these $m$ paths.
+Why they are added, and not combined in some other way, is the topic of the section {ref}`chain-rule-additive` below.
 
 Note that the theorem requires $f$ and $g$ to be differentiable, which is more than the existence of all partial derivatives. The {doc}`Appendix <../appendix/multivariate_chain_rule>` contains an example where the partial derivatives exist and the formula fails.
 
@@ -229,6 +230,292 @@ This is what differentiability means, and it is what the chain rule claims for t
 
 The arrows show the two columns of the respective matrix, scaled by $r$.
 In the right column they are the columns of the product $\mathbf{J}_f(g(\mathbf{x}))\,\mathbf{J}_g(\mathbf{x})$, obtained by applying $\mathbf{J}_f(g(\mathbf{x}))$ to the arrows of the middle column.
+
+(chain-rule-additive)=
+## Why the chain rule is additive
+
+The entry-wise formula combines derivatives in two ways.
+Along one path $x_j \to u_\ell \to (f \circ g)_i$ the two derivatives are *multiplied*, as in the single-variable chain rule.
+The contributions of the $m$ paths are then *added*.
+
+The sum needs an explanation.
+When $x_j$ moves, all intermediate values $u_1, \dots, u_m$ move at the same time, and the effect of moving two inputs of $f$ together is in general not the sum of the effects of moving each of them alone.
+The chain rule is additive anyway, because the difference between the two is too small to show up in a derivative.
+
+### One input, two paths
+
+We look at the smallest case in which there is something to add: one input $t$, two intermediate values and one output,
+
+$$
+\varphi(t) = f\bigl(g_1(t),\, g_2(t)\bigr) .
+$$
+
+Let $\mathbf{u} = (u_1, u_2)^{\!\top} = g(t)$.
+A step from $t$ to $t + h$ moves the intermediate values by $v_1 = g_1(t + h) - g_1(t)$ and $v_2 = g_2(t + h) - g_2(t)$.
+We compare three changes of $f$:
+
+$$
+\begin{aligned}
+\Delta_1 &= f(u_1 + v_1,\, u_2) - f(u_1, u_2) && \text{(only } u_1 \text{ moves)} \\
+\Delta_2 &= f(u_1,\, u_2 + v_2) - f(u_1, u_2) && \text{(only } u_2 \text{ moves)} \\
+\Delta &= f(u_1 + v_1,\, u_2 + v_2) - f(u_1, u_2) && \text{(both move)}
+\end{aligned}
+$$
+
+The last one is the change that we want to understand, $\Delta = \varphi(t + h) - \varphi(t)$.
+We call the part of it that the two single changes do not explain the *interaction* $I = \Delta - \Delta_1 - \Delta_2$, so that
+
+$$
+\varphi(t + h) - \varphi(t) = \Delta_1 + \Delta_2 + I .
+$$
+
+This holds for every $f$ and every $h$, because it only restates the definition of $I$.
+The question is what happens to the three parts when we divide by $h$ and let $h \to 0$.
+
+### The area of a rectangle
+
+All three parts are visible if $f(u_1, u_2) = u_1 u_2$ is the area of a rectangle with the side lengths $u_1 = g_1(t)$ and $u_2 = g_2(t)$.
+If the sides grow by $v_1$ and $v_2$, the area grows by two strips and a corner:
+
+$$
+\Delta_1 = v_1 u_2, \qquad \Delta_2 = u_1 v_2, \qquad I = v_1 v_2 .
+$$
+
+The figure shows a rectangle with the sides $u_1 = 2$ and $u_2 = 1.25$, which grow by $v_1 = h$ and $v_2 = h/2$.
+
+```{code-cell} ipython3
+:tags: [hide-input]
+from matplotlib.patches import Patch, Rectangle
+
+gray = "#9a9a9a"            # blue, orange, ink, muted: see the cell above
+u1, u2 = 2.0, 1.25          # side lengths g_1(t) and g_2(t)
+rate1, rate2 = 1.0, 0.5     # growth rates g_1'(t) and g_2'(t)
+
+fig, axs = plt.subplots(1, 3, figsize=(9, 3.3), sharex=True, sharey=True)
+for ax, h in zip(axs, [0.8, 0.4, 0.2]):
+    v1, v2 = rate1 * h, rate2 * h       # growth of the two sides
+    pieces = [   # (lower left corner, width, height, color)
+        ((0, 0),   u1, u2, "#e6e6e6"),  # the old rectangle
+        ((u1, 0),  v1, u2, blue),       # only side 1 grows
+        ((0, u2),  u1, v2, orange),     # only side 2 grows
+        ((u1, u2), v1, v2, gray),       # both grow: the interaction
+    ]
+    for corner, width, height, color in pieces:
+        ax.add_patch(Rectangle(corner, width, height, facecolor=color,
+                               edgecolor="white", lw=1.5))
+    ax.text(u1 / 2, u2 / 2, r"$u_1 u_2$", ha="center", va="center",
+            fontsize=12, color=ink)
+    change = u2 * v1 + u1 * v2 + v1 * v2
+    share = 100 * v1 * v2 / change
+    title = rf"$h = {h}$" + "\n" + f"corner: {share:.0f}% of the change"
+    ax.set_title(title, fontsize=11)
+    ax.set_xlim(-0.05, 2.95)
+    ax.set_ylim(-0.05, 1.8)
+    ax.set_aspect("equal")
+    ax.set_xlabel(r"side $u_1 + v_1$", fontsize=10, color=muted)
+    ax.tick_params(labelsize=9, colors=muted)
+    ax.spines[["top", "right"]].set_visible(False)
+axs[0].set_ylabel(r"side $u_2 + v_2$", fontsize=10, color=muted)
+
+labels = [r"$\Delta_1 = v_1 u_2$  (only $u_1$ changes)",
+          r"$\Delta_2 = u_1 v_2$  (only $u_2$ changes)",
+          r"$I = v_1 v_2$  (interaction)"]
+handles = [Patch(color=color, label=label)
+           for color, label in zip([blue, orange, gray], labels)]
+fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False,
+           fontsize=10.5)
+fig.tight_layout(rect=[0, 0.1, 1, 1])
+plt.show()
+```
+
+Each strip has one side that shrinks with $h$. The corner has two.
+From one panel to the next, $h$ is halved: the strips are halved as well, but the corner is divided by four.
+After dividing by $h$ and letting $h \to 0$, the strips survive and the corner does not:
+
+$$
+\begin{aligned}
+\frac{\Delta_1}{h} &= \frac{v_1}{h}\,u_2 \;\to\; g_1'(t)\,g_2(t), \\
+\frac{\Delta_2}{h} &= u_1\,\frac{v_2}{h} \;\to\; g_1(t)\,g_2'(t), \\
+\frac{I}{h} &= \frac{v_1}{h}\,v_2 \;\to\; g_1'(t) \cdot 0 = 0 .
+\end{aligned}
+$$
+
+The sum of the three limits is $\varphi'(t) = g_1'(t)\,g_2(t) + g_1(t)\,g_2'(t)$.
+This is the product rule. It is the chain rule for the function $f(u_1, u_2) = u_1 u_2$, whose partial derivatives are $\frac{\partial f}{\partial u_1} = u_2$ and $\frac{\partial f}{\partial u_2} = u_1$.
+
+### A general outer function
+
+For a general differentiable $f$ the three parts are no longer areas, but in the limit they behave in the same way.
+
+- $\Delta_1$ is the change of the function $\tau \mapsto f(g_1(\tau), u_2)$ between $\tau = t$ and $\tau = t + h$, where $u_2$ is held fixed.
+  Only one variable moves, so the single-variable chain rule applies: $\frac{\Delta_1}{h} \to \frac{\partial f}{\partial u_1}(\mathbf{u})\,g_1'(t)$.
+  This is the contribution of the path through $u_1$, a product of two derivatives.
+- In the same way, $\frac{\Delta_2}{h} \to \frac{\partial f}{\partial u_2}(\mathbf{u})\,g_2'(t)$ is the contribution of the path through $u_2$.
+- For the interaction we use that $f$ is differentiable at $\mathbf{u}$: its change is linear in the displacement $\mathbf{v}$, up to an error $s(\mathbf{v})$ that vanishes faster than $\|\mathbf{v}\|$,
+
+  $$
+  f(\mathbf{u} + \mathbf{v}) - f(\mathbf{u})
+  = \frac{\partial f}{\partial u_1}(\mathbf{u})\,v_1 + \frac{\partial f}{\partial u_2}(\mathbf{u})\,v_2 + s(\mathbf{v}) .
+  $$
+
+  We write this down for the three displacements $(v_1, v_2)$, $(v_1, 0)$ and $(0, v_2)$ and subtract the second and the third line from the first. The linear terms cancel, and
+
+  $$
+  I = s(v_1, v_2) - s(v_1, 0) - s(0, v_2) .
+  $$
+
+  The interaction consists of errors of the linear approximation and of nothing else.
+  The three displacements are at most as long as $\mathbf{v} = g(t + h) - g(t)$, whose length is at most proportional to $|h|$ for small $h$, because $g$ is differentiable at $t$.
+  Hence $\frac{I}{h} \to 0$. (Step 4 of the proof in the {doc}`Appendix <../appendix/multivariate_chain_rule>` makes this last step precise.)
+
+Adding the three limits gives the chain rule for two paths,
+
+$$
+\varphi'(t) = \frac{\partial f}{\partial u_1}(\mathbf{u})\,g_1'(t) + \frac{\partial f}{\partial u_2}(\mathbf{u})\,g_2'(t) .
+$$
+
+We look at this in the example of the previous section, for the entry $i = j = 1$ of the Jacobian: how does the first output $f_1(\mathbf{u}) = u_1 \cos u_2$ react if $x_1$ moves by $h$ and $x_2$ stays fixed?
+In the notation of this section, $t = x_1$. The two paths contribute
+
+$$
+\begin{aligned}
+\frac{\partial f_1}{\partial u_1}\,\frac{\partial g_1}{\partial x_1} &= \cos u_2 \cdot 1 \approx 0.762 , \\
+\frac{\partial f_1}{\partial u_2}\,\frac{\partial g_2}{\partial x_1} &= -u_1 \sin u_2 \cdot \cos(2 x_1) \approx 0.337 .
+\end{aligned}
+$$
+
+```{code-cell} ipython3
+:tags: [hide-input]
+# g, x0, u0 and the colors are defined in the first cell of this page
+def f1(u1, u2):
+    return u1 * np.cos(u2)
+
+def split(h):
+    """Displacement v of g and the three parts of the change of f_1."""
+    v1, v2 = g(np.array([x0[0] + h, x0[1] + 0 * h])) - g(x0)[:, None]
+    delta_1 = f1(u0[0] + v1, u0[1]) - f1(*u0)            # only u_1 moves
+    delta_2 = f1(u0[0], u0[1] + v2) - f1(*u0)            # only u_2 moves
+    delta = f1(u0[0] + v1, u0[1] + v2) - f1(*u0)         # both move
+    return v1, v2, delta_1, delta_2, delta - delta_1 - delta_2
+
+# the two terms of the chain rule
+term_1 = np.cos(u0[1]) * 1.0
+term_2 = -u0[0] * np.sin(u0[1]) * np.cos(2 * x0[0])
+
+fig, (left, right) = plt.subplots(1, 2, figsize=(9, 4.3))
+
+# left: one step in the plane of the intermediate values
+h_shown = 0.7
+v1, v2, d1, d2, inter = (part[0] for part in split(np.array([h_shown])))
+U1, U2 = np.meshgrid(np.linspace(0.78, 2.12, 200),
+                     np.linspace(-0.1, 0.92, 200))
+levels = left.contour(U1, U2, f1(U1, U2), colors="#c8c8c8", linewidths=1,
+                      levels=np.arange(0.6, 2.2, 0.2))
+left.clabel(levels, fontsize=8, fmt="%.1f", colors=muted)
+c1, c2 = split(np.linspace(0, 0.8, 200))[:2]
+left.plot(u0[0] + c1, u0[1] + c2, color=ink, lw=1.2, ls=":")
+corners = np.array([[u0[0] + v1, u0[1]],          # only u_1 has moved
+                    [u0[0],      u0[1] + v2],     # only u_2 has moved
+                    [u0[0] + v1, u0[1] + v2]])    # both have moved
+left.plot(*corners[[0, 2, 1]].T, color=muted, lw=0.8, ls="--")
+for tip, color in zip(corners, [blue, orange, ink]):
+    arrow = dict(arrowstyle="-|>", color=color, lw=2, shrinkA=0,
+                 shrinkB=0)
+    left.annotate("", xy=tip, xytext=u0, arrowprops=arrow)
+left.plot(*u0, "o", color=ink, ms=5)
+box = dict(facecolor="white", edgecolor="none", pad=1.5, alpha=0.9)
+left.text(u0[0] - 0.03, u0[1] + 0.02, r"$\mathbf{u} = g(\mathbf{x})$",
+          ha="right", va="bottom", fontsize=11, bbox=box)
+left.text(u0[0] + v1 / 2, u0[1] + 0.03,
+          rf"only $u_1$ moves: $\Delta_1 = {d1:.2f}$",
+          ha="center", va="bottom", fontsize=10, bbox=box)
+left.text(u0[0] - 0.03, u0[1] + v2 / 2,
+          "only $u_2$ moves:\n" + rf"$\Delta_2 = {d2:.2f}$",
+          ha="right", va="center", fontsize=10, bbox=box)
+left.text(u0[0] + v1 / 2 + 0.05, u0[1] + v2 / 2 + 0.03,
+          "both move:\n" + rf"$\Delta = {d1 + d2 + inter:.2f}$",
+          ha="left", va="bottom", fontsize=10, bbox=box)
+left.text(u0[0] + c1[-1] - 0.02, u0[1] + c2[-1] - 0.01,
+          r"$g(\mathbf{x} + h\,\mathbf{e}_1)$", ha="right", va="top",
+          fontsize=10, bbox=box)
+left.set_xlim(0.78, 2.12)
+left.set_ylim(-0.1, 0.92)
+left.set_xlabel(r"$u_1$")
+left.set_ylabel(r"$u_2$")
+title = rf"the step $h = {h_shown}$ in the plane of $u_1$ and $u_2$"
+left.set_title(title, fontsize=11)
+
+# right: the difference quotient and its three parts for all steps h
+hs = np.linspace(1e-3, 1.0, 400)
+_, _, d1s, d2s, inters = split(hs)
+tops = np.cumsum([d1s / hs, d2s / hs, inters / hs], axis=0)
+bottoms = np.vstack([np.zeros_like(hs), tops[:-1]])
+labels = [r"$\Delta_1 / h$", r"$\Delta_2 / h$", r"$I / h$"]
+bands = zip(bottoms, tops, [blue, orange, gray], labels)
+for bottom, top, color, label in bands:
+    right.fill_between(hs, bottom, top, color=color, lw=0)
+    right.plot(hs, top, color="white", lw=2)
+    right.text(1.02, (bottom[-1] + top[-1]) / 2, label, fontsize=11,
+               va="center", clip_on=False)
+right.plot(hs, tops[-1], color=ink, lw=1.5)
+right.axvline(h_shown, color=ink, lw=0.8, ls=":")
+right.text(h_shown + 0.015, 1.72, "left panel", fontsize=9, color=muted,
+           va="top")
+right.plot([0, 0], [term_1, term_1 + term_2], "o", color=ink, ms=5,
+           clip_on=False, zorder=5)
+leader = dict(arrowstyle="-", color=ink, lw=0.8, shrinkB=4)
+right.annotate("chain rule:\n"
+               rf"${term_1:.3f} + {term_2:.3f} = {term_1 + term_2:.3f}$",
+               xy=(0, term_1 + term_2), xytext=(0.05, 1.5), fontsize=10,
+               va="bottom", arrowprops=leader)
+right.set_xlim(0, 1)
+right.set_ylim(0, 1.75)
+right.set_xlabel(r"step $h$")
+right.set_title(r"difference quotient $\Delta / h$, split into its parts",
+                fontsize=11)
+for ax in (left, right):
+    ax.tick_params(labelsize=9, colors=muted)
+    ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+plt.show()
+```
+
+The left panel shows the step $h = 0.7$ in the plane of the intermediate values. The grey lines are level sets of $f_1$, and the dotted line is the path of $g(\mathbf{x} + h\,\mathbf{e}_1)$.
+Moving only $u_1$ raises $f_1$ by $0.53$, and moving only $u_2$ raises it by $0.29$, together $0.82$.
+Moving both raises it by $0.98$. The missing $0.16$ is the interaction: for a step of this size, $f_1$ is not additive.
+
+The right panel shows the three parts divided by $h$ for all steps up to $h = 1$. They are stacked, so the upper edge is the difference quotient $\Delta / h$.
+As $h \to 0$, the blue and the orange band approach the two terms of the chain rule (the two dots), and the grey band closes.
+
+### Additivity comes from linearity
+
+The argument used one property of $f$: near $\mathbf{u}$ it can be replaced by a linear map. Linear maps are additive.
+A displacement is the sum of its parts along the coordinate axes, $\mathbf{v} = \sum_{\ell=1}^m v_\ell\,\mathbf{e}_\ell$, and therefore
+
+$$
+\mathbf{J}_f(\mathbf{u})\,\mathbf{v}
+= \sum_{\ell=1}^m v_\ell\,\mathbf{J}_f(\mathbf{u})\,\mathbf{e}_\ell ,
+$$
+
+where $\mathbf{J}_f(\mathbf{u})\,\mathbf{e}_\ell$ is the $\ell$-th column of the Jacobian, the vector of the partial derivatives with respect to $u_\ell$.
+For the linear approximation, moving all intermediate values at once has the same effect as moving them one at a time and adding the changes. There is no interaction.
+The function $f$ itself has one, but it is part of the error of the linear approximation, and differentiability means that this error is negligible for small steps.
+
+This is why the theorem asks for differentiability and not only for partial derivatives.
+In the {prf:ref}`example in the Appendix <ex-partial-derivatives-not-enough-appendix>`, $f$ is zero on both coordinate axes and equal to $\tfrac{1}{2}$ on the diagonal away from the origin. With $g(t) = (t, t)^{\!\top}$ at $t = 0$ we get $\Delta_1 = \Delta_2 = 0$ and $\Delta = \tfrac{1}{2}$ for every $h \neq 0$.
+The whole change is interaction, $\frac{I}{h} = \frac{1}{2h}$ does not go to zero, and the formula of the chain rule fails.
+
+Nothing changes with more than two paths.
+With $m$ intermediate values there are $m$ single changes $\Delta_1, \dots, \Delta_m$. Each of them, divided by $h$, converges to the product of the derivatives along one path, and the rest $I = \Delta - \sum_{\ell} \Delta_\ell$ again consists of errors of the linear approximation.
+Doing this for every output $f_i$ and every input $x_j$ gives the entry-wise formula above, row $i$ of $\mathbf{J}_f$ times column $j$ of $\mathbf{J}_g$.
+
+Two consequences are worth remembering.
+
+- **A variable that is used several times.** If $t$ appears at several places of an expression, we can differentiate with respect to one occurrence at a time, treating the others as constants, and add the results.
+  Formally, $\varphi(t) = f(t, \dots, t)$ is the composition of $f$ with $g(t) = (t, \dots, t)^{\!\top}$. All $g_\ell' = 1$, so $\varphi'(t) = \sum_{\ell} \frac{\partial f}{\partial u_\ell}(t, \dots, t)$.
+  The product rule is one instance. Another one is a model that uses the same weight twice, $\varphi(w) = w \tanh(w x)$ with $\varphi'(w) = \tanh(w x) + w\,x\,\bigl(1 - \tanh^2(w x)\bigr)$.
+- **Sums in gradient code.** In the next section, the parameters $\mathbf{W}_\phi$ of the basis functions influence the loss through every one of the $N$ training points. Each training point is a path, and the implementation adds up their contributions (`res.sum(0)`).
+  Back-propagation does the same in general: a value that is used by several later computations receives the sum of the gradients that flow back from them.
 
 ## Chain Rule for Basis Function Regression
 
