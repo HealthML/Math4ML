@@ -327,6 +327,55 @@ plt.show()
 - **Subplot 2 (Function Plot)**:  
   This subplot shows the function $f(\theta) = \|\mathbf{x}\|\|\mathbf{y}\|\cos\theta$ as a function of the angle $\theta$. The maximum and minimum possible dot products occur when $\theta=0$ or $\theta=\pi$, corresponding to perfect alignment and opposite direction, respectively. This visualization reinforces the concept that the dot product is essentially $\|\mathbf{x}\|\|\mathbf{y}\|\cos\theta$.
 
+## Inner products of functions
+
+The vectors of an inner product space need not be lists of numbers. In the sections on {doc}`polynomials <polynomial_vector_space>` and {doc}`basis functions <basis_functions_vector_space>` we have treated functions as vectors. For continuous real-valued functions on an interval $[a, b]$ we can also define an inner product:
+
+$$\langle f, g \rangle = \int_a^b f(x)\,g(x)\operatorname{d}x$$
+
+Axioms (ii) and (iii) hold because the integral is linear and the product $f(x)g(x)$ does not depend on the order of the factors. For axiom (i), $\langle f, f \rangle = \int_a^b f(x)^2\operatorname{d}x$ cannot be negative, and for a continuous function it is zero only if $f$ is zero everywhere.
+
+This is the dot product in disguise. If we sample both functions at $n$ equally spaced points $x_1, \dots, x_n$ with spacing $\Delta x$, we obtain two vectors in $\mathbb{R}^n$, and their dot product, multiplied by $\Delta x$, is a Riemann sum that converges to the integral:
+
+$$\sum_{i=1}^n f(x_i)\,g(x_i)\,\Delta x \;\longrightarrow\; \int_a^b f(x)\,g(x)\operatorname{d}x \qquad (n \to \infty)$$
+
+In this sense a function is a vector with one entry for every $x$.
+
+Everything that follows from the axioms carries over to functions: the norm $\|f\| = \sqrt{\int_a^b f(x)^2\operatorname{d}x}$, the distance $\|f - g\|$ between two functions, orthogonality, the Pythagorean theorem and the Cauchy–Schwarz inequality.
+
+As an example, take the polynomials $1$, $x$ and $x^2$ on $[-1, 1]$. Then $\langle 1, x \rangle = 0$ and $\langle x, x^2 \rangle = 0$, since the integrands are odd functions, but $\langle 1, x^2 \rangle = \frac{2}{3}$. So $x^2$ is orthogonal to $x$, but not to the constant function. Subtracting its component in the direction of the constant function,
+
+$$x^2 - \frac{\langle x^2, 1 \rangle}{\langle 1, 1 \rangle}\cdot 1 = x^2 - \frac{1}{3},$$
+
+gives a polynomial that is orthogonal to both $1$ and $x$. Up to scaling, $1$, $x$ and $x^2 - \frac{1}{3}$ are the first three *Legendre polynomials*.
+
+```{code-cell} ipython3
+import numpy as np
+
+n = 2000
+dx = 2 / n
+x = -1 + dx * (np.arange(n) + 0.5)     # midpoints of n cells in [-1, 1]
+
+def inner(f, g):
+    return np.sum(f(x) * g(x)) * dx    # dot product of the samples, times dx
+
+one = lambda x: np.ones_like(x)
+lin = lambda x: x
+quad = lambda x: x**2
+leg2 = lambda x: x**2 - 1/3
+
+pairs = {"<1, x>": (one, lin), "<1, x^2>": (one, quad),
+         "<1, x^2 - 1/3>": (one, leg2), "<x, x^2 - 1/3>": (lin, leg2)}
+for name, (f, g) in pairs.items():
+    print(f"{name:15s} = {round(inner(f, g), 6) + 0.0:.6f}")
+```
+
+A variant that we will meet again weights the integrand with a positive function $p$:
+
+$$\langle f, g \rangle_p = \int f(x)\,g(x)\,p(x)\operatorname{d}x$$
+
+If $p$ is a probability density, this is the expected value of the product $f(X)g(X)$ for a random variable $X$ with density $p$. This inner product is behind two later results: {doc}`the conditional expectation <../chapter_probability/conditional_expectation>` is an orthogonal projection in a space of functions, and the {doc}`derivative with respect to a function <../chapter_generative/calculus_of_variations>` is defined exactly like the gradient, with the integral in place of the dot product.
+
 ## **Kernels as Generalized Inner Products**
 
 The notion of inner product spaces provides a powerful generalization called **kernels**, leading to the idea of **kernel methods** in machine learning. Kernels allow us to implicitly map data into high-dimensional spaces where classification or regression tasks become simpler.
