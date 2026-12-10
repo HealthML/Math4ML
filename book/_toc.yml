@@ -156,6 +156,8 @@ parts:
         sections:
         - file: chapter_generative/normalizing_flows  # week 10
         - file: chapter_generative/calculus_of_variations  # week 11
+        - file: chapter_generative/latent_variable_models  # week 12
+        - file: chapter_generative/variational_inference  # week 12
 #############
 #  - file: example_weather_stations/univariate_linreg 
 #  - file: example_weather_stations/linreg 
