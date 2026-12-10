@@ -143,6 +143,7 @@ parts:
         - file: chapter_probability/estimation
         - file: chapter_probability/exponential_family
         - file: chapter_probability/bayesian_inference_Gaussian
+        - file: chapter_probability/monte_carlo  # 2027 plan: week 10
 #        - file: chapter_probability/bayesian_linreg
 #        - file: chapter_probability/gaussian_processes
 #        - file: chapter_probability/mixture_models
