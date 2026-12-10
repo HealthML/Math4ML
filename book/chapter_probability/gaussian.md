@@ -354,7 +354,7 @@ $$
 \end{aligned}
 $$
 
-Using the blockwise matrix inversion theorem (TODO appendix), these can alternatively been written as
+The {prf:ref}`inverse of a block matrix <prop-block-matrix-inverse>` relates the blocks of the precision matrix to those of the covariance matrix: $\mathbf{\Lambda_{11}}^{-1} = \Sigma_{11} - \Sigma_{12} \Sigma_{22}^{-1} \Sigma_{21}$ and $\mathbf{\Lambda_{11}}^{-1}\mathbf{\Lambda_{12}} = -\Sigma_{12} \Sigma_{22}^{-1}$ (see the section on {doc}`block matrices <../chapter_decompositions/block_matrices>`). Mean and covariance can therefore alternatively be written as
 
 $$
 \mu_{1\mid2} = \mu_1 + \Sigma_{12} \Sigma_{22}^{-1}(x_2 - \mu_2), \quad
