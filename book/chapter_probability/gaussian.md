@@ -321,18 +321,18 @@ $$
 p(\mathbf{x}_1 \mid \mathbf{x}_2) &\propto p(\mathbf{x}_1, \mathbf{x}_2)\\
 &\propto \exp\left(  -\frac{1}{2}(\mathbf{x}_1-\mathbf{\mu}_1)^\top \mathbf{\Lambda_{11}} (\mathbf{x}_1-\mathbf{\mu}_1) -\frac{1}{2} (\mathbf{x}_2-\mathbf{\mu}_2)^\top \mathbf{\Lambda_{22}} (\mathbf{x}_2-\mathbf{\mu}_2) - (\mathbf{x}_1-\mathbf{\mu}_1)^\top \mathbf{\Lambda_{12}} (\mathbf{x}_2-\mathbf{\mu}_2) \right)
 \\
-&\propto \exp\left(  -\frac{1}{2}(\mathbf{x}_1-\mathbf{\mu}_1)^\top \mathbf{\Lambda_{11}} (\mathbf{x}_1-\mathbf{\mu}_1) -  (\mathbf{x}_2-\mathbf{\mu}_2)\mathbf{\Lambda_{21}}  (\mathbf{x}_1-\mathbf{\mu}_1)^\top\right)
+&\propto \exp\left(  -\frac{1}{2}(\mathbf{x}_1-\mathbf{\mu}_1)^\top \mathbf{\Lambda_{11}} (\mathbf{x}_1-\mathbf{\mu}_1) -  (\mathbf{x}_2-\mathbf{\mu}_2)^\top\mathbf{\Lambda_{21}}  (\mathbf{x}_1-\mathbf{\mu}_1)\right)
 \\
-&\propto \exp\left( -\frac{1}{2}\mathbf{x}_1^\top \mathbf{\Lambda_{11}} \mathbf{x}_1 + \mathbf{\mu}_1^\top\mathbf{\Lambda_{11}} \mathbf{x}_1 + (\mathbf{x}_2 - \mathbf{\mu}_2)^\top \mathbf{\Lambda_{21}}\mathbf{x}_1  \right)
+&\propto \exp\left( -\frac{1}{2}\mathbf{x}_1^\top \mathbf{\Lambda_{11}} \mathbf{x}_1 + \mathbf{\mu}_1^\top\mathbf{\Lambda_{11}} \mathbf{x}_1 - (\mathbf{x}_2 - \mathbf{\mu}_2)^\top \mathbf{\Lambda_{21}}\mathbf{x}_1  \right)
 \\
-&= \exp\left( -\frac{1}{2}\mathbf{x}_1^\top \mathbf{\Lambda_{11}} \mathbf{x}_1 + \left(\mathbf{\Lambda_{11}}\mathbf{\mu}_1  +\mathbf{\Lambda_{12}} (\mathbf{x}_2 - \mathbf{\mu}_2) \right)^\top\mathbf{x}_1\right)
+&= \exp\left( -\frac{1}{2}\mathbf{x}_1^\top \mathbf{\Lambda_{11}} \mathbf{x}_1 + \left(\mathbf{\Lambda_{11}}\mathbf{\mu}_1  -\mathbf{\Lambda_{12}} (\mathbf{x}_2 - \mathbf{\mu}_2) \right)^\top\mathbf{x}_1\right)
 \end{aligned}
 $$
 
 It follows that we can identify the squared form in $\mathbf{x}_1$ associated with the postive definite matrix $\mathbf{A}$ and the vector $\mathbf{b}$ equal to
 
 $$
-\mathbf{A}=\mathbf{\Lambda_{11}} \quad \text{and} \quad \mathbf{b}=\left(\mathbf{\Lambda_{11}}\mathbf{\mu}_1  +\mathbf{\Lambda_{12}} (\mathbf{x}_2 - \mathbf{\mu}_2) \right)
+\mathbf{A}=\mathbf{\Lambda_{11}} \quad \text{and} \quad \mathbf{b}=\left(\mathbf{\Lambda_{11}}\mathbf{\mu}_1  -\mathbf{\Lambda_{12}} (\mathbf{x}_2 - \mathbf{\mu}_2) \right)
 $$
 
 Thus, the conditional distribution is a Gaussian with mean and covariance matrix given by
@@ -349,8 +349,8 @@ and mean
 
 $$
 \begin{aligned}
-\mu_{1\mid2} &= \mathbf{\Lambda_{11}}^{-1}\left(\mathbf{\Lambda_{11}}\mathbf{\mu}_1  +\mathbf{\Lambda_{12}} (\mathbf{x}_2 - \mathbf{\mu}_2) \right) \\
-&= \mathbf{\mu}_1 + \mathbf{\Lambda_{11}}^{-1}\mathbf{\Lambda_{12}} (\mathbf{x}_2 - \mathbf{\mu}_2) 
+\mu_{1\mid2} &= \mathbf{\Lambda_{11}}^{-1}\left(\mathbf{\Lambda_{11}}\mathbf{\mu}_1  -\mathbf{\Lambda_{12}} (\mathbf{x}_2 - \mathbf{\mu}_2) \right) \\
+&= \mathbf{\mu}_1 - \mathbf{\Lambda_{11}}^{-1}\mathbf{\Lambda_{12}} (\mathbf{x}_2 - \mathbf{\mu}_2) 
 \end{aligned}
 $$
 
