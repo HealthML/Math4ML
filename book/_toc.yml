@@ -148,6 +148,11 @@ parts:
 #        - file: chapter_probability/gaussian_processes
 #        - file: chapter_probability/mixture_models
 #        - file: chapter_probability/gaussian_mixture_models
+# 2027 plan: weeks 10 to 13
+      - file: chapter_generative/overview_generative
+        title: Generative Models and Approximate Inference
+        sections:
+        - file: chapter_generative/normalizing_flows  # week 10
 #############
 #  - file: example_weather_stations/univariate_linreg 
 #  - file: example_weather_stations/linreg 
