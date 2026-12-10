@@ -62,6 +62,8 @@ parts:
           title: Jacobian
         - file: chapter_calculus/chain_rule
           title: Chain Rule
+        - file: chapter_calculus/automatic_differentiation  # 2027 plan: week 4
+          title: Backpropagation and Automatic Differentiation
         # end of week 3
         - file: chapter_calculus/mean_value_theorem
           title: Mean Value Theorem

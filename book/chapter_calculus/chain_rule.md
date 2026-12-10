@@ -832,6 +832,7 @@ In the neural network world, the transformed data $\boldsymbol\Phi(\mathbf{X}; \
 
 We have used the chain rule to compute the gradient of $L$ with respect to $\mathbf{W}_\phi$.
 It turns out that neural networks use the back-propagation algorithm to compute such gradients. The back-propagation is fundamentally based on the chain rule. However, it represents a  more efficient implementation than the one that we have used here, as it would organize all computations into a forward pass that computes all the network layers up to the loss functions, while caching all the intermediate computations, and a backward pass, where it traces the network back towards the input and re-using all cached terms. Our implementation does not make use of caching and thus would be slower than the back-propagation algorithm.
+The {doc}`next section <automatic_differentiation>` derives the back-propagation algorithm and explains how software computes such gradients automatically.
 
 Now, from a deep learning perspective, our 2-layer neural network would still be considered fairly shallow.
 If you would like to learn more about the back-propagation algorithm and how to build and train massively deep neural network architectures, check out the excellent [Dive into Deep Learning](https://d2l.ai) online book.

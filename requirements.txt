@@ -8,3 +8,4 @@ scipy
 scikit-learn
 pysnptools
 kagglehub
+torch  # from the automatic-differentiation page on; the CPU build is enough: pip install torch --index-url https://download.pytorch.org/whl/cpu
