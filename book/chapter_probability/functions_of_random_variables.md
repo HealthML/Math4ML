@@ -211,7 +211,7 @@ plt.grid(True)
 plt.show()
 ```
 
-We see that $f(x) = -log(x)$ is a strictly monotonically increasing function and that all $f(x)$ are positive.
+We see that $f(x) = -\log(x)$ is a strictly monotonically decreasing function on $(0, 1)$ and that all $f(x)$ are positive.
 
 To apply the change of variable formula, we need to find the inverse of $f$:
 
