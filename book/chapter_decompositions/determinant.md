@@ -323,6 +323,76 @@ $$
   * Checking invertibility efficiently
   * Proving properties of **eigenvalues** and **characteristic polynomials**
 
+## Block-triangular matrices
 
+The theorem on triangular matrices has a version for matrices that are triangular only when we look at them in blocks. We will need it when we compute how certain nonlinear maps change volume.
 
+:::{prf:proposition} Determinant of a block-triangular matrix
+:label: prop-block-triangular-determinant
+:nonumber:
 
+Let $\mathbf{A} \in \mathbb{R}^{k \times k}$ and $\mathbf{D} \in \mathbb{R}^{m \times m}$ be square matrices, and let $\mathbf{C} \in \mathbb{R}^{m \times k}$ and $\mathbf{B} \in \mathbb{R}^{k \times m}$ be arbitrary. Then
+
+$$
+\det\begin{bmatrix} \mathbf{A} & \mathbf{0} \\ \mathbf{C} & \mathbf{D} \end{bmatrix}
+= \det\begin{bmatrix} \mathbf{A} & \mathbf{B} \\ \mathbf{0} & \mathbf{D} \end{bmatrix}
+= \det(\mathbf{A})\det(\mathbf{D}) .
+$$
+:::
+
+:::{prf:proof}
+We write the first matrix as a product,
+
+$$
+\begin{bmatrix} \mathbf{A} & \mathbf{0} \\ \mathbf{C} & \mathbf{D} \end{bmatrix}
+= \begin{bmatrix} \mathbf{A} & \mathbf{0} \\ \mathbf{C} & \mathbf{I}_m \end{bmatrix}
+\begin{bmatrix} \mathbf{I}_k & \mathbf{0} \\ \mathbf{0} & \mathbf{D} \end{bmatrix},
+$$
+
+and compute the determinants of the two factors by cofactor expansion.
+
+In the second factor, the first column contains a single nonzero entry, a one in the first row. Expanding along this column removes the first row and the first column and leaves a matrix of the same form with $\mathbf{I}_{k-1}$ in place of $\mathbf{I}_k$. After $k$ such steps only $\mathbf{D}$ is left, so the determinant of the second factor is $\det(\mathbf{D})$.
+
+In the first factor, the last column contains a single nonzero entry, a one in the last row, and its cofactor has a positive sign. Expanding along this column removes the last row and the last column. After $m$ such steps only $\mathbf{A}$ is left, so the determinant of the first factor is $\det(\mathbf{A})$.
+
+The claim now follows from the product rule (iii). The second matrix of the proposition is the transpose of a matrix of the first kind, and transposing does not change the determinant by (ii).
+:::
+
+Note that the block $\mathbf{C}$ does not appear in the result, no matter how complicated it is. For blocks of size one, the proposition applied repeatedly gives back the theorem on triangular matrices.
+
+## Log-determinants
+
+For large matrices the determinant itself is awkward to work with. It is a product of $n$ numbers, and already for $n$ in the hundreds this product leaves the range of floating-point numbers. In practice we therefore compute the **log-determinant** from the factorization above,
+
+$$
+\log|\det(\mathbf{A})| = \sum_{i=1}^n \log|u_{ii}|,
+$$
+
+and keep track of the sign separately. This is what `np.linalg.slogdet` does.
+
+```{code-cell} ipython3
+import numpy as np
+
+rng = np.random.default_rng(0)
+A = rng.normal(size=(500, 500))
+
+with np.errstate(over="ignore"):
+    print("det(A)             =", np.linalg.det(A))
+sign, logabsdet = np.linalg.slogdet(A)
+print("sign, log|det(A)|  =", sign, round(logabsdet, 2))
+```
+
+The logarithm has a second advantage. It turns the product rule into a sum,
+
+$$
+\log|\det(\mathbf{A}\mathbf{B})| = \log|\det(\mathbf{A})| + \log|\det(\mathbf{B})| .
+$$
+
+If several maps are applied one after the other, the logarithms of their volume-scaling factors add up.
+
+## Determinant, eigenvalues and singular values
+
+The decompositions of the following sections give two more ways to read the determinant.
+
+* The determinant is the product of the {doc}`eigenvalues <eigenvectors>`. For a symmetric matrix $\mathbf{A} = \mathbf{Q}\mathbf{\Lambda}\mathbf{Q}^{\!\top\!}$ this follows from the product rule, since the determinant of an orthogonal matrix {prf:ref}`is plus or minus one <thm-determinant-orthogonal-matrix>`: $\det(\mathbf{A}) = \det(\mathbf{Q})\det(\mathbf{\Lambda})\det(\mathbf{Q}^{\!\top\!}) = \det(\mathbf{\Lambda}) = \prod_i \lambda_i$.
+* The absolute value of the determinant is the product of the singular values. With the {prf:ref}`singular value decomposition <thm-svd-existence>` $\mathbf{A} = \mathbf{U}\mathbf{\Sigma}\mathbf{V}^{\!\top\!}$ of a square matrix, the same argument gives $|\det(\mathbf{A})| = \prod_i \sigma_i$. The singular values are the factors by which $\mathbf{A}$ stretches space along $n$ orthogonal directions, and the change of volume is their product.
