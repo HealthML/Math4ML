@@ -359,4 +359,109 @@ plt.tight_layout()
 plt.show()
 ```
 
+## The Jacobian as a local linear map
+
+Up to here we have used the Jacobian as a table of partial derivatives. Its meaning is that it provides the best linear approximation of $f$ near a point: for a small step $\mathbf{h}$,
+
+$$
+f(\mathbf{x} + \mathbf{h}) \approx f(\mathbf{x}) + \mathbf{J}_f(\mathbf{x})\,\mathbf{h} .
+$$
+
+For a differentiable function the error of this approximation vanishes faster than $\|\mathbf{h}\|_2$. This is the vector-valued version of the first-order expansion that we used in the section on {doc}`matrix calculus <matrix_calculus>`, and the appendix on the {doc}`multivariate chain rule <../appendix/multivariate_chain_rule>` makes it precise. Close to $\mathbf{x}$, the function $f$ therefore behaves like the linear map $\mathbf{h} \mapsto \mathbf{J}_f(\mathbf{x})\,\mathbf{h}$, followed by a shift.
+
+## Square Jacobians and local change of volume
+
+If $f$ maps $\mathbb{R}^n$ to $\mathbb{R}^n$, its Jacobian is a square matrix, and we can ask how $f$ changes volumes.
+A linear map $\mathbf{h} \mapsto \mathbf{A}\mathbf{h}$ multiplies all volumes by the same factor $|\det(\mathbf{A})|$, as we will see in the section on the {doc}`determinant <../chapter_decompositions/determinant>`.
+Since $f$ is approximately linear near $\mathbf{x}$, it maps a small region around $\mathbf{x}$ with volume $V$ to a region with volume of approximately
+
+$$
+|\det \mathbf{J}_f(\mathbf{x})| \cdot V .
+$$
+
+The **Jacobian determinant** $\det \mathbf{J}_f(\mathbf{x})$ is the local volume-scaling factor of $f$. In contrast to a linear map, this factor changes from point to point.
+
+**Polar coordinates.** The function $f(r, \varphi) = (r\cos\varphi,\; r\sin\varphi)$ turns a radius and an angle into a point in the plane. Its Jacobian and Jacobian determinant are
+
+$$
+\mathbf{J}_f(r, \varphi) = \begin{bmatrix} \cos\varphi & -r\sin\varphi \\ \sin\varphi & r\cos\varphi \end{bmatrix},
+\qquad
+\det \mathbf{J}_f(r, \varphi) = r\cos^2\varphi + r\sin^2\varphi = r .
+$$
+
+A small rectangle with sides $\Delta r$ and $\Delta\varphi$ is mapped to a piece of a ring with area of approximately $r\,\Delta r\,\Delta\varphi$. The same rectangle gives a larger piece the further it is from the origin.
+
+**A network layer.** Let $f(\mathbf{x}) = \tanh(\mathbf{W}\mathbf{x} + \mathbf{b})$ with a square matrix $\mathbf{W} \in \mathbb{R}^{n \times n}$, where $\tanh$ is applied to each component. This is one layer of a neural network with as many outputs as inputs. Writing $\mathbf{y} = f(\mathbf{x})$, the same calculation as for the basis functions above gives $\frac{\partial y_i}{\partial x_j} = (1 - y_i^2)\,W_{ij}$, hence
+
+$$
+\mathbf{J}_f(\mathbf{x}) = \operatorname{diag}(1 - y_1^2, \dots, 1 - y_n^2)\,\mathbf{W},
+\qquad
+\det \mathbf{J}_f(\mathbf{x}) = \det(\mathbf{W})\prod_{i=1}^n (1 - y_i^2) .
+$$
+
+The layer changes volumes by the constant factor $|\det(\mathbf{W})|$ of its linear part, times a factor from the nonlinearity that is at most one and approaches zero where units saturate.
+
+The following plot shows this for $n = 2$. The left panel divides the input plane into small squares, the right panel shows the image of every square under $f$. Each image is close to a parallelogram, and the color shows $|\det \mathbf{J}_f|$ at the center of the square: dark cells are compressed strongly.
+
+```{code-cell} ipython3
+:tags: [hide-input]
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.collections import PolyCollection
+
+W = np.array([[1.2, 0.8], [-0.5, 1.0]])
+b = np.array([0.1, -0.2])
+f = lambda X: np.tanh(X @ W.T + b)
+
+def abs_det_jacobian(X):
+    Y = f(X)
+    return np.abs(np.linalg.det(W)) * np.prod(1 - Y**2, axis=1)
+
+def shoelace(P):
+    """areas of polygons, P has the shape (cells, corners, 2)"""
+    x, y = P[..., 0], P[..., 1]
+    x_next, y_next = np.roll(x, -1, axis=1), np.roll(y, -1, axis=1)
+    return 0.5 * np.abs(np.sum(x * y_next - y * x_next, axis=1))
+
+h = 0.15
+edges = np.arange(-1.5, 1.5 + h / 2, h)
+t = np.linspace(0, 1, 6)[:-1]    # subdivide each side to follow its curve
+cells, centers = [], []
+for x0 in edges[:-1]:
+    for y0 in edges[:-1]:
+        low, high = np.full_like(t, 0.0), np.full_like(t, h)
+        sides = [np.column_stack([x0 + h * t, y0 + low]),
+                 np.column_stack([x0 + high, y0 + h * t]),
+                 np.column_stack([x0 + h - h * t, y0 + high]),
+                 np.column_stack([x0 + low, y0 + h - h * t])]
+        cells.append(np.vstack(sides))
+        centers.append([x0 + h / 2, y0 + h / 2])
+cells, centers = np.array(cells), np.array(centers)
+images = f(cells.reshape(-1, 2)).reshape(cells.shape)
+factor = abs_det_jacobian(centers)
+
+fig, axs = plt.subplots(1, 2, figsize=(11, 5))
+for ax, polys, title in [(axs[0], cells, r"squares in the input plane"),
+                         (axs[1], images, r"their images under $f$")]:
+    pc = PolyCollection(polys, array=factor, cmap="viridis",
+                        edgecolors="white", linewidths=0.4)
+    ax.add_collection(pc)
+    ax.autoscale()
+    ax.set_aspect("equal")
+    ax.set_title(title)
+fig.colorbar(pc, ax=axs, shrink=0.85,
+             label=r"$|\det \mathbf{J}_f|$ at the center")
+plt.show()
+
+ratio = shoelace(images) / shoelace(cells)
+difference = np.median(np.abs(ratio / factor - 1))
+print("area of image / area of square against |det J_f| at the center")
+print(f"median relative difference over {len(cells)} cells: "
+      f"{difference:.2%}")
+```
+
+The ratio of the two areas agrees with the Jacobian determinant up to the error of the linear approximation, which shrinks further if we make the squares smaller.
+
+Local changes of volume become important once the input $\mathbf{x}$ is random. A function moves probability mass together with the points: where $f$ compresses space, the same mass ends up in a smaller volume, and the probability density increases by the factor $1 / |\det \mathbf{J}_f(\mathbf{x})|$. This is the {doc}`change of variables formula <../chapter_probability/functions_random_vectors>` for probability densities, on which {doc}`normalizing flows <../chapter_generative/normalizing_flows>` are built.
+
 Before we can use the `TanhBasis` class with Jacobian to optimize over the hyperparameters in our ridge regression, we need to understand, how the Jacobian is used in the optimization process. The missing ingredient is the **chain rule** that we will discuss next.
