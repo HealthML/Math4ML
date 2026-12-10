@@ -23,6 +23,8 @@ parts:
           title: Clustering
         - file: chapter_ml_basics/representation_learning
           title: Representation Learning
+        - file: chapter_ml_basics/density_estimation  # 2027 plan: week 1
+          title: Density Estimation and Generation
       - file: chapter_spaces/overview_spaces
         title: Vector and Function Spaces
         sections:

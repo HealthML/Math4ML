@@ -13,6 +13,7 @@ In **unsupervised learning**, our dataset lacks explicit labels. Instead, the ob
 
 - **Clustering:** Grouping similar data points together without prior labels, leveraging concepts from metric spaces and distances.
 - **Representation Learning (Dimensionality Reduction):** Reducing the complexity of high-dimensional data while preserving important structural information, relying on linear algebra techniques like Principal Component Analysis (PCA) and Singular Value Decomposition (SVD).
+- **Density Estimation and Generation:** Describing where data are likely to occur and producing new data that look like the observed ones, relying on probability theory together with the determinants and Jacobians developed in the chapters on matrix analysis and calculus.
 
 In this chapter, you will gain a clear overview of these fundamental machine learning tasks, preparing you to appreciate the mathematical foundations explored throughout the rest of the book.
 
