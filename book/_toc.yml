@@ -138,6 +138,7 @@ parts:
         - file: chapter_probability/random_vectors
         - file: chapter_probability/functions_random_vectors
         - file: chapter_probability/joint_distributions
+        - file: chapter_probability/conditional_expectation  # 2027 plan: week 8
         - file: chapter_probability/gaussian
         - file: chapter_probability/estimation
         - file: chapter_probability/exponential_family

@@ -326,10 +326,80 @@ plt.show()
 
 ```
 
+## Sampling by transforming uniform random numbers
 
+The example can be read as a recipe: to draw a sample from the exponential distribution, draw $U$ uniformly from $(0, 1)$ and compute $-\log(U)$. This works for every continuous distribution whose cumulative distribution function (CDF) we can invert.
 
+:::{prf:proposition} Inverse transform sampling
+:label: prop-inverse-transform-sampling
+:nonumber:
 
+Let $F$ be a CDF that is continuous and strictly increasing on an interval $(a, b)$, with values that range from $0$ to $1$, so that it has an inverse $F^{-1} : (0, 1) \to (a, b)$.
 
+(i) If $U \sim \text{Uniform}(0, 1)$, then $X = F^{-1}(U)$ has the CDF $F$.
 
+(ii) If $X$ has the CDF $F$, then $F(X) \sim \text{Uniform}(0, 1)$.
+:::
 
+:::{prf:proof}
+(i) Since $F$ is increasing, $F^{-1}(U) \le x$ is equivalent to $U \le F(x)$. A uniform random variable satisfies $\mathbb{P}(U \le u) = u$ for $u \in (0, 1)$, so $\mathbb{P}(X \le x) = \mathbb{P}(U \le F(x)) = F(x)$ for all $x \in (a, b)$.
 
+(ii) For $u \in (0, 1)$, the event $F(X) \le u$ is equivalent to $X \le F^{-1}(u)$, so $\mathbb{P}(F(X) \le u) = F(F^{-1}(u)) = u$.
+:::
+
+For the exponential distribution, $F(x) = 1 - e^{-x}$ and $F^{-1}(u) = -\log(1 - u)$. Since $1 - U$ is uniformly distributed as well, this is the recipe from above.
+
+Combining both parts, we can turn any such distribution into any other one. In particular, if $X$ has the CDF $F$ and $\Phi$ denotes the CDF of the standard normal distribution, then
+
+$$
+Z = \Phi^{-1}(F(X))
+$$
+
+is standard normal. The function $\Phi^{-1} \circ F$ **normalizes** the distribution of $X$, and its inverse $F^{-1} \circ \Phi$ turns standard normal noise into samples of $X$.
+
+The following example does this for a distribution with two modes. We estimate $F$ from a sample by sorting it, which gives the *empirical* CDF.
+
+```{code-cell} ipython3
+:tags: [hide-input]
+
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import norm
+
+rng = np.random.default_rng(0)
+n = 5000
+x = np.where(rng.uniform(size=n) < 0.35,
+             rng.normal(-2.0, 0.5, size=n), rng.normal(1.5, 1.0, size=n))
+
+# empirical CDF: the k-th smallest of n values gets F = (k - 1/2) / n
+x_sorted = np.sort(x)
+F_sorted = (np.arange(n) + 0.5) / n
+# normalize: z = Phi^{-1}(F(x))
+z = norm.ppf(np.interp(x, x_sorted, F_sorted))
+# generate: x = F^{-1}(Phi(z)) for new noise z
+x_new = np.interp(norm.cdf(rng.normal(size=n)), F_sorted, x_sorted)
+
+fig, axs = plt.subplots(1, 4, figsize=(17, 3.6))
+axs[0].hist(x, bins=60, density=True, alpha=0.7)
+axs[0].set_title("data $x$")
+axs[1].plot(x_sorted, norm.ppf(F_sorted))
+axs[1].set_title(r"the map $z = \Phi^{-1}(F(x))$")
+axs[1].set_xlabel("$x$")
+axs[1].set_ylabel("$z$")
+grid = np.linspace(-4, 4, 200)
+axs[2].hist(z, bins=60, density=True, alpha=0.7)
+axs[2].plot(grid, norm.pdf(grid), color="k", lw=1.5,
+            label="standard normal density")
+axs[2].set_title("normalized data $z$")
+axs[2].legend(fontsize=8)
+axs[3].hist(x_new, bins=60, density=True, alpha=0.7, color="tab:orange")
+axs[3].set_title(r"new samples $F^{-1}(\Phi(z))$ from noise $z$")
+for ax in axs:
+    ax.grid(True, alpha=0.3)
+plt.tight_layout()
+plt.show()
+```
+
+The map is steep where the data are dense and flat in the gap between the two modes: it stretches crowded regions and compresses empty ones until the result is Gaussian.
+
+In one dimension we therefore know how to generate data from noise as soon as we know the CDF. In several dimensions there is no CDF to invert, and the map has to be learned. This is the idea of {doc}`normalizing flows <../chapter_generative/normalizing_flows>`.
