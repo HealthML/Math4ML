@@ -168,6 +168,38 @@ plt.show()
 ```
 
 
+## Jensen's inequality
+
+The definition of convexity compares the value of $f$ at a weighted average of *two* points with the weighted average of the two values. The same inequality holds for any number of points.
+
+:::{prf:proposition} Jensen's inequality
+:label: prop-jensen
+:nonumber:
+
+Let $f$ be convex, let $\mathbf{x}_1, \dots, \mathbf{x}_n \in \operatorname{dom} f$, and let $t_1, \dots, t_n \geq 0$ with $\sum_{i=1}^n t_i = 1$. Then
+
+$$f\left(\sum_{i=1}^n t_i\mathbf{x}_i\right) \leq \sum_{i=1}^n t_i f(\mathbf{x}_i) .$$
+:::
+
+:::{prf:proof}
+We use induction on $n$. For $n = 1$ there is nothing to show. Assume the claim holds for $n - 1$ points. If $t_n = 1$, all other weights are zero and the claim is trivial. Otherwise the numbers $s_i = \frac{t_i}{1 - t_n}$ for $i < n$ are nonnegative and sum to one, and with $\mathbf{y} = \sum_{i=1}^{n-1} s_i\mathbf{x}_i$ we have $\sum_{i=1}^n t_i\mathbf{x}_i = (1 - t_n)\,\mathbf{y} + t_n\mathbf{x}_n$. The definition of convexity and the induction hypothesis give
+
+$$
+\begin{aligned}
+f\left(\sum_{i=1}^n t_i\mathbf{x}_i\right) &\leq (1 - t_n)\,f(\mathbf{y}) + t_n f(\mathbf{x}_n) \\
+&\leq (1 - t_n)\sum_{i=1}^{n-1} s_i f(\mathbf{x}_i) + t_n f(\mathbf{x}_n) = \sum_{i=1}^n t_i f(\mathbf{x}_i) .
+\end{aligned}
+$$
+:::
+
+We can read the weights as probabilities. If $X$ is a random variable that takes the value $\mathbf{x}_i$ with probability $t_i$, the inequality says
+
+$$f(\mathbb{E}[X]) \leq \mathbb{E}[f(X)] ,$$
+
+and in this form it holds for every random variable for which both expectations exist. For $f(x) = x^2$ it says $\mathbb{E}[X]^2 \leq \mathbb{E}[X^2]$, which we know as the fact that a variance cannot be negative.
+For a concave function the inequality is reversed. The most important case is the logarithm: $\log\mathbb{E}[X] \geq \mathbb{E}[\log X]$ for a positive random variable $X$.
+We will use it in the sections on the {doc}`KL divergence <../chapter_probability/kl_divergence>` and on {doc}`latent-variable models <../chapter_generative/latent_variable_models>`.
+
 ## Consequences of convexity
 
 Why do we care if a function is (strictly/strongly) convex?
