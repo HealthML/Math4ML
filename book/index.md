@@ -17,6 +17,7 @@ This book carefully introduces and builds upon essential mathematical foundation
 - **Linear Algebra** (Chapters on vector spaces, linear maps, norms, inner products, eigen-decompositions, and matrix factorizations) provides the language and tools to represent and manipulate data efficiently.
 - **Calculus and Optimization** (Chapters on gradients, Hessians, Taylor approximations, and convexity) are essential for understanding how machine learning models are trained through iterative optimization processes.
 - **Probability and Statistics** (Chapters on probability basics, random variables, covariance, and estimation) are fundamental for modeling uncertainty, interpreting results, and developing robust algorithms.
+- **Generative Models and Approximate Inference** (Chapter on normalizing flows, latent-variable models, variational inference, and flow matching) brings the three together: a deep generative model is a composition of linear maps and nonlinearities that is trained by gradient-based optimization of a probabilistic objective.
 
 Throughout the chapters, each mathematical topic is motivated by practical machine learning examples implemented in Python. By seeing theory in action—such as predicting cancer diagnoses, analyzing weather patterns, understanding genetic data, or recognizing handwritten digits—you'll gain deeper intuition and appreciation for these mathematical tools.
 
