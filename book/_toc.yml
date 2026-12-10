@@ -155,6 +155,7 @@ parts:
         title: Generative Models and Approximate Inference
         sections:
         - file: chapter_generative/normalizing_flows  # week 10
+        - file: chapter_generative/calculus_of_variations  # week 11
 #############
 #  - file: example_weather_stations/univariate_linreg 
 #  - file: example_weather_stations/linreg 
