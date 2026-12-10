@@ -23,6 +23,8 @@ parts:
           title: Clustering
         - file: chapter_ml_basics/representation_learning
           title: Representation Learning
+        - file: chapter_ml_basics/density_estimation  # 2027 plan: week 1
+          title: Density Estimation and Generation
       - file: chapter_spaces/overview_spaces
         title: Vector and Function Spaces
         sections:
@@ -60,6 +62,8 @@ parts:
           title: Jacobian
         - file: chapter_calculus/chain_rule
           title: Chain Rule
+        - file: chapter_calculus/automatic_differentiation  # 2027 plan: week 4
+          title: Backpropagation and Automatic Differentiation
         # end of week 3
         - file: chapter_calculus/mean_value_theorem
           title: Mean Value Theorem
@@ -72,6 +76,7 @@ parts:
         - file: chapter_calculus/hessian
           title: Hessian
         - file: chapter_calculus/taylors_theorem
+        - file: chapter_calculus/lagrange_multipliers  # 2027 plan: read in week 11, before the calculus of variations
 #        - file: chapter_calculus/irls
 #          title: Iteratively Re-Weighted Least Squares
 # study the properties of matrices
@@ -89,6 +94,7 @@ parts:
         - file: chapter_decompositions/Rayleigh_quotients 
         - file: chapter_decompositions/matrix_norms
         - file: chapter_decompositions/psd_matrices
+        - file: chapter_decompositions/block_matrices  # 2027 plan: week 6
         - file: chapter_decompositions/pca  # PCA as example for the eigenvalue decomposition of a psd matrix
           title: Principal Components Analysis
         - file: chapter_decompositions/svd # 
@@ -133,14 +139,26 @@ parts:
         - file: chapter_probability/random_vectors
         - file: chapter_probability/functions_random_vectors
         - file: chapter_probability/joint_distributions
+        - file: chapter_probability/conditional_expectation  # 2027 plan: week 8
         - file: chapter_probability/gaussian
         - file: chapter_probability/estimation
         - file: chapter_probability/exponential_family
         - file: chapter_probability/bayesian_inference_Gaussian
+        - file: chapter_probability/monte_carlo  # 2027 plan: week 10
+        - file: chapter_probability/kl_divergence  # 2027 plan: week 11
 #        - file: chapter_probability/bayesian_linreg
 #        - file: chapter_probability/gaussian_processes
 #        - file: chapter_probability/mixture_models
 #        - file: chapter_probability/gaussian_mixture_models
+# 2027 plan: weeks 10 to 13
+      - file: chapter_generative/overview_generative
+        title: Generative Models and Approximate Inference
+        sections:
+        - file: chapter_generative/normalizing_flows  # week 10
+        - file: chapter_generative/calculus_of_variations  # week 11
+        - file: chapter_generative/latent_variable_models  # week 12
+        - file: chapter_generative/variational_inference  # week 12
+        - file: chapter_generative/flow_matching  # week 13
 #############
 #  - file: example_weather_stations/univariate_linreg 
 #  - file: example_weather_stations/linreg 

@@ -49,6 +49,38 @@ $$
 * The expected value $\mathbb{E}[X]$ corresponds to the **center of mass** of the PMF, and aligns with our intuition about symmetry in a fair coin toss experiment.
 
 
+## Expected value of a function of a random variable
+
+Often we are not interested in the expected value of $X$ itself but in that of a function of it, such as $X^2$.
+We know from the previous section that $Y = g(X)$ is again a random variable, so we could first work out the distribution of $Y$ and then apply the definition. The following rule saves us this step.
+
+:::{prf:proposition} Expected value of a function of a random variable
+:label: prop-lotus
+:nonumber:
+
+Let $X$ be a random variable and $g$ a real function. If $X$ is discrete with probability mass function $p_X$, then
+
+$$\mathbb{E}[g(X)] = \sum_{x \in X(\Omega)} g(x)\,p_X(x) .$$
+
+If $X$ is continuous with density $p_X$, then
+
+$$\mathbb{E}[g(X)] = \int_{-\infty}^\infty g(x)\,p_X(x)\operatorname{d}{x} .$$
+
+In both cases we assume that the sum or the integral of $|g(x)|\,p_X(x)$ is finite.
+:::
+
+:::{prf:proof}
+We prove the discrete case. The random variable $Y = g(X)$ takes the value $y$ whenever $X$ takes one of the values $x$ with $g(x) = y$, so $\mathbb{P}(Y = y) = \sum_{x : g(x) = y} p_X(x)$. Inserting this into the definition of $\mathbb{E}[Y]$ and collecting the terms gives
+
+$$\mathbb{E}[Y] = \sum_{y} y\,\mathbb{P}(Y = y) = \sum_{y}\;\sum_{x : g(x) = y} g(x)\,p_X(x) = \sum_{x} g(x)\,p_X(x) ,$$
+
+because every value $x$ occurs in exactly one of the inner sums. The continuous case needs more tools from analysis, and we omit it.
+:::
+
+In our running example, $\mathbb{E}[X^2] = 0^2 \cdot 0.25 + 1^2 \cdot 0.5 + 2^2 \cdot 0.25 = 1.5$. This agrees with the distribution of $Y = X^2$ that we computed in the previous section, where $Y$ took the values $0$, $1$ and $4$ with the same probabilities.
+
+The rule is used so routinely that it is known as the *law of the unconscious statistician*. It has a practical consequence that we will rely on later: to average $g(X)$, we only need to be able to draw values of $X$ and to evaluate $g$. We never need the distribution of $g(X)$ itself. This is the basis of {doc}`Monte Carlo estimation <monte_carlo>`.
+
 ## Properties of the expected value
 
 ### Linearity of expectation

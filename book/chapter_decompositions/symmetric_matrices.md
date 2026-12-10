@@ -170,6 +170,60 @@ All mixed terms $x_ix_j$ have disappeared: in the eigenbasis, every quadratic fo
 This is why the signs of the eigenvalues decide the shape of a quadratic function. If all eigenvalues are positive, the function is a bowl with a minimum at the origin. If all are negative, it has a maximum there. If both signs occur, the origin is a saddle point.
 We will make these statements precise in the following sections on Rayleigh quotients and on positive definite matrices.
 
+## Functions of a symmetric matrix
+
+The spectral decomposition also tells us how to apply a function to a matrix. Powers show the pattern:
+
+$$\mathbf{A}^2 = \mathbf{Q}\mathbf{\Lambda}\mathbf{Q}^{\!\top\!}\mathbf{Q}\mathbf{\Lambda}\mathbf{Q}^{\!\top\!} = \mathbf{Q}\mathbf{\Lambda}^2\mathbf{Q}^{\!\top\!}, \qquad\text{and in the same way}\qquad \mathbf{A}^k = \mathbf{Q}\mathbf{\Lambda}^k\mathbf{Q}^{\!\top\!} .$$
+
+Taking a power of $\mathbf{A}$ means taking the power of each eigenvalue and leaving the eigenvectors alone. For a real function $\varphi$ that is defined at all eigenvalues of $\mathbf{A}$ we therefore define
+
+$$\varphi(\mathbf{A}) = \mathbf{Q}\,\varphi(\mathbf{\Lambda})\,\mathbf{Q}^{\!\top\!}, \qquad \varphi(\mathbf{\Lambda}) = \operatorname{diag}(\varphi(\lambda_1), \dots, \varphi(\lambda_n)) .$$
+
+One can show that the result does not depend on the choice of the eigenvectors. Important cases are
+
+* the **inverse** $\mathbf{A}^{-1} = \mathbf{Q}\mathbf{\Lambda}^{-1}\mathbf{Q}^{\!\top\!}$, if no eigenvalue is zero,
+* the **square root** $\mathbf{A}^{\frac{1}{2}} = \mathbf{Q}\mathbf{\Lambda}^{\frac{1}{2}}\mathbf{Q}^{\!\top\!}$, if no eigenvalue is negative, which satisfies $\mathbf{A}^{\frac{1}{2}}\mathbf{A}^{\frac{1}{2}} = \mathbf{A}$,
+* the **matrix exponential** $e^{\mathbf{A}} = \mathbf{Q}\,e^{\mathbf{\Lambda}}\mathbf{Q}^{\!\top\!}$, which agrees with the power series $\sum_{k=0}^\infty \frac{1}{k!}\mathbf{A}^k$,
+* the **matrix logarithm** $\log\mathbf{A} = \mathbf{Q}\log(\mathbf{\Lambda})\,\mathbf{Q}^{\!\top\!}$, if all eigenvalues are positive, which satisfies $e^{\log\mathbf{A}} = \mathbf{A}$.
+
+The determinant of a symmetric matrix is the product of its eigenvalues and the {doc}`trace <trace>` is their sum. The exponential and the logarithm translate between the two.
+
+:::{prf:proposition} Determinant and trace under the exponential and the logarithm
+:label: prop-det-exp-trace
+:nonumber:
+
+Let $\mathbf{A} \in \mathbb{R}^{n \times n}$ be symmetric. Then
+
+$$\det\left(e^{\mathbf{A}}\right) = e^{\operatorname{tr}(\mathbf{A})} .$$
+
+If all eigenvalues of $\mathbf{A}$ are positive, then also
+
+$$\log\det(\mathbf{A}) = \operatorname{tr}(\log\mathbf{A}) .$$
+:::
+
+:::{prf:proof}
+The eigenvalues of $e^{\mathbf{A}}$ are $e^{\lambda_1}, \dots, e^{\lambda_n}$, so $\det(e^{\mathbf{A}}) = \prod_i e^{\lambda_i} = e^{\sum_i \lambda_i} = e^{\operatorname{tr}(\mathbf{A})}$.
+The eigenvalues of $\log\mathbf{A}$ are $\log\lambda_1, \dots, \log\lambda_n$, so $\operatorname{tr}(\log\mathbf{A}) = \sum_i \log\lambda_i = \log\prod_i \lambda_i = \log\det(\mathbf{A})$.
+:::
+
+```{code-cell} ipython3
+import numpy as np
+from scipy.linalg import expm, logm
+
+rng = np.random.default_rng(0)
+B = rng.normal(size=(4, 4))
+A = B + B.T                    # symmetric
+S = B @ B.T + np.eye(4)        # symmetric with positive eigenvalues
+
+print(f"det(exp(A)) = {np.linalg.det(expm(A)):.10f}")
+print(f"exp(tr(A))  = {np.exp(np.trace(A)):.10f}")
+print(f"log det(S)  = {np.log(np.linalg.det(S)):.10f}")
+print(f"tr(log(S))  = {np.trace(logm(S)).real:.10f}")
+```
+
+The second identity is the reason why the log-determinant of a covariance matrix can be read as a sum over its principal directions. The first one holds for every square matrix if the exponential is defined by its power series, and it will reappear when we let points move along a vector field in the section on {doc}`continuous-time flows <../chapter_generative/flow_matching>`.
+
 ## Proof of the Spectral Theorem
 
 The proof rests on three properties of symmetric matrices, each of which is useful on its own.
