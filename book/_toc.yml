@@ -76,6 +76,7 @@ parts:
         - file: chapter_calculus/hessian
           title: Hessian
         - file: chapter_calculus/taylors_theorem
+        - file: chapter_calculus/lagrange_multipliers  # 2027 plan: read in week 11, before the calculus of variations
 #        - file: chapter_calculus/irls
 #          title: Iteratively Re-Weighted Least Squares
 # study the properties of matrices
@@ -144,6 +145,7 @@ parts:
         - file: chapter_probability/exponential_family
         - file: chapter_probability/bayesian_inference_Gaussian
         - file: chapter_probability/monte_carlo  # 2027 plan: week 10
+        - file: chapter_probability/kl_divergence  # 2027 plan: week 11
 #        - file: chapter_probability/bayesian_linreg
 #        - file: chapter_probability/gaussian_processes
 #        - file: chapter_probability/mixture_models
