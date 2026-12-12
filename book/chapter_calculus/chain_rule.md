@@ -20,7 +20,7 @@ functions that make it up.
 
 The chain rule from single-variable calculus should be familiar:
 
-Let $f: \mathbb{R} \to \mathbb{R}$ and $g: \mathbb{R} \to \mathbb{R}$ be differentiable functions. If $f$ is differentiable at $u_0 = g(x_0)$ and $g$ is differentiable at $x_0$, then the composition $( f \circ g)(x) = f\bigl(g(x)\bigr)$ is differentiable at $x_0$, and we have
+Let $f: \mathbb{R} \to \mathbb{R}$ and $g: \mathbb{R} \to \mathbb{R}$ be functions. If $g$ is differentiable at $x_0$ and $f$ is differentiable at $u_0 = g(x_0)$, then the composition $( f \circ g)(x) = f\bigl(g(x)\bigr)$ is differentiable at $x_0$, and we have
 
 $$
 ( f \circ g)'(x_0) = f'(g(x_0)) \cdot g'(x_0).
